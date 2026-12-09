@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Чек-ап питания | дваВкубе</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f2e9; color: #242d23; font: 1.05rem/1.6 system-ui, sans-serif; }
+    main { max-width: 42rem; margin: auto; padding: 3rem 1.25rem; }
+    header p { margin: 0; color: #345743; font-weight: 750; }
+    h1 { margin: .35rem 0 1.5rem; font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.1; }
+    section { margin: 1rem 0; padding: 1.35rem; background: #fffdf8; border: 1px solid #dcded0; border-radius: .85rem; }
+    h2 { margin: 0; font-size: 1.25rem; }
+    p { margin: .55rem 0 1rem; }
+    a { display: inline-block; padding: .65rem 1rem; border-radius: .48rem; background: #345743; color: white; font-weight: 650; }
+    a:focus-visible { outline: 3px solid #a85830; outline-offset: 3px; }
+    #status { color: #663b26; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>дваВкубе</p>
+      <h1>Чек-ап питания</h1>
+    </header>
+    <p id="status" role="status">Откройте персональную ссылку, которую вам отправили.</p>
+    <noscript>Для открытия форм по персональной ссылке включите JavaScript в браузере.</noscript>
+    <div id="steps" hidden>
+      <section>
+        <h2>Входная анкета</h2>
+        <p>Заполните её один раз до начала наблюдения.</p>
+        <a id="intake" target="_blank" rel="noopener noreferrer">Открыть анкету</a>
+      </section>
+      <section>
+        <h2>Фотодневник</h2>
+        <p>Выберите два рабочих дня и один выходной в пределах семи дней с даты старта. Питайтесь как обычно и записывайте всё, что едите и пьёте.</p>
+        <p>Записи можно отправлять сразу или вместе в конце дня. Укажите фактическое время, приложите фото. Если фото нет, опишите состав и примерную порцию.</p>
+        <a id="diary" target="_blank" rel="noopener noreferrer">Открыть фотодневник</a>
+      </section>
+    </div>
+  </main>
+  <script>
+    const code = new URLSearchParams(location.search).get('code');
+    const forms = {
+      intake: ['6b18ad4c95add5c242c8835b', ['client_code']],
+      diary: ['6b189ad36d2d73ab4f222f7f', ['client_code', 'answer_short_text_9008996029372536']]
+    };
+    if (code && /^(?:P0[1-5]|TEST-01)$/.test(code)) {
+      for (const [id, [formId, fields]] of Object.entries(forms)) {
+        const url = new URL('https://forms.yandex.ru/u/' + formId + '/');
+        for (const field of fields) url.searchParams.set(field, code);
+        document.getElementById(id).href = url.href;
+      }
+      document.getElementById('steps').hidden = false;
+      document.getElementById('status').hidden = true;
+    }
+  </script>
+</body>
+</html>
